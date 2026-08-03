@@ -1,0 +1,42 @@
+spring:
+  application:
+    name: reactive-mssql-demo
+
+  r2dbc:
+    url: r2dbc:mssql://${DB_HOST:localhost}:${DB_PORT:1433}/${DB_NAME:demo}?trustServerCertificate=true
+    username: ${DB_USER:sa}
+    password: ${DB_PASSWORD:Your_password123}
+    pool:
+      enabled: true
+      initial-size: 5
+      max-size: 20
+      max-idle-time: 30m
+
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:schema.sql
+      # schema.sql uses "IF <condition> <single statement>" throughout instead of
+      # BEGIN...END blocks, because this initializer splits scripts on ';' and a
+      # multi-statement block gets torn in half otherwise.
+      continue-on-error: false
+
+server:
+  port: 8080
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: always
+  health:
+    r2dbc:
+      enabled: true
+
+logging:
+  level:
+    org.springframework.r2dbc: INFO
+    io.r2dbc.mssql: WARN

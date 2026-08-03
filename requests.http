@@ -1,0 +1,51 @@
+@host = http://localhost:8080
+
+### List products (paged)
+GET {{host}}/api/products?offset=0&size=20
+
+### Get by id
+GET {{host}}/api/products/1
+
+### Get by sku
+GET {{host}}/api/products/sku/SKU-001
+
+### Search by name fragment
+GET {{host}}/api/products/search?q=keyboard
+
+### Low stock
+GET {{host}}/api/products/low-stock?threshold=10
+
+### Create
+POST {{host}}/api/products
+Content-Type: application/json
+
+{
+  "sku": "SKU-100",
+  "name": "Desk mat",
+  "description": "900x400mm, stitched edges",
+  "price": 19.99,
+  "stockQuantity": 50
+}
+
+### Update (partial - name and price only)
+PUT {{host}}/api/products/1
+Content-Type: application/json
+
+{
+  "name": "Mechanical keyboard (updated)",
+  "price": 94.99
+}
+
+### Adjust stock
+PATCH {{host}}/api/products/1/stock
+Content-Type: application/json
+
+{
+  "delta": -5
+}
+
+### Delete
+DELETE {{host}}/api/products/1
+
+### Health check
+GET {{host}}/actuator/health
