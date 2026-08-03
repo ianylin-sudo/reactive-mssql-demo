@@ -27,7 +27,7 @@ regenerate it with a local Gradle install: `gradle wrapper --gradle-version 9.0`
 ## Endpoints
 
 | Method | Path | Notes |
-|---|---|---|
+| --- | --- | --- |
 | `GET` | `/api/products?offset=0&size=20` | Paged via `OFFSET/FETCH` |
 | `GET` | `/api/products/{id}` | |
 | `GET` | `/api/products/sku/{sku}` | |

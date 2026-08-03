@@ -2,11 +2,6 @@ package com.example.demo.web;
 
 import java.net.URI;
 
-import com.example.demo.service.DuplicateSkuException;
-import com.example.demo.service.ProductNotFoundException;
-import com.example.demo.service.RequestValidationException;
-import tools.jackson.databind.ObjectMapper;
-
 import org.springframework.core.Ordered;
 import org.springframework.core.annotation.Order;
 import org.springframework.http.HttpStatus;
@@ -19,13 +14,17 @@ import org.springframework.web.server.ServerWebInputException;
 import org.springframework.web.server.WebFilter;
 import org.springframework.web.server.WebFilterChain;
 
+import com.example.demo.service.DuplicateSkuException;
+import com.example.demo.service.ProductNotFoundException;
+import com.example.demo.service.RequestValidationException;
+
 import reactor.core.publisher.Mono;
+import tools.jackson.databind.ObjectMapper;
 
 /**
- * Functional endpoints don't get @ExceptionHandler / @ControllerAdvice, since
- * those are annotation-MVC concepts. This filter is the WebFlux equivalent:
- * it wraps the whole chain and turns known exceptions into RFC 9457
- * application/problem+json bodies instead of a generic 500.
+ * Functional endpoints don't get @ExceptionHandler / @ControllerAdvice, since those are
+ * annotation-MVC concepts. This filter is the WebFlux equivalent: it wraps the whole chain and
+ * turns known exceptions into RFC 9457 application/problem+json bodies instead of a generic 500.
  */
 @Component
 @Order(Ordered.LOWEST_PRECEDENCE)
@@ -55,8 +54,8 @@ public class ProblemDetailFilter implements WebFilter {
 
         exchange.getResponse().setStatusCode(HttpStatus.valueOf(problem.getStatus()));
         exchange.getResponse().getHeaders().setContentType(MediaType.APPLICATION_PROBLEM_JSON);
-        return exchange.getResponse().writeWith(
-                Mono.just(exchange.getResponse().bufferFactory().wrap(bytes)));
+        return exchange.getResponse()
+                .writeWith(Mono.just(exchange.getResponse().bufferFactory().wrap(bytes)));
     }
 
     private ProblemDetail toProblemDetail(Throwable ex) {
@@ -66,8 +65,7 @@ public class ProblemDetailFilter implements WebFilter {
         if (ex instanceof DuplicateSkuException) {
             return problem(HttpStatus.CONFLICT, "Duplicate SKU", ex.getMessage());
         }
-        if (ex instanceof RequestValidationException
-                || ex instanceof ServerWebInputException
+        if (ex instanceof RequestValidationException || ex instanceof ServerWebInputException
                 || ex instanceof WebExchangeBindException) {
             return problem(HttpStatus.BAD_REQUEST, "Validation failed", ex.getMessage());
         }

@@ -6,9 +6,9 @@ import jakarta.validation.constraints.Positive;
 import jakarta.validation.constraints.PositiveOrZero;
 
 /**
- * Body for PUT /api/products/{id}. This is a partial update — any field left
- * null in the request body is left unchanged on the stored row. sku is
- * intentionally excluded; it's immutable once created.
+ * Body for PUT /api/products/{id}. This is a partial update — any field left null in the request
+ * body is left unchanged on the stored row. sku is intentionally excluded; it's immutable once
+ * created.
  */
 public record ProductUpdateRequest(
 
@@ -16,10 +16,7 @@ public record ProductUpdateRequest(
 
         String description,
 
-        @Positive(message = "price must be greater than zero")
-        BigDecimal price,
+        @Positive(message = "price must be greater than zero") BigDecimal price,
 
-        @PositiveOrZero(message = "stockQuantity cannot be negative")
-        Integer stockQuantity
-) {
+        @PositiveOrZero(message = "stockQuantity cannot be negative") Integer stockQuantity) {
 }
